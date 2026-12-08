@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Base | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Knowledge Base...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2>Knowledge Base &amp; FAQs</h2>
+            <p>Self-service documentation, troubleshooting guides, and product walkthroughs.</p>
+          </div>
+          <button class="btn btn-primary" id="addArticleBtn">
+            <i class="fa-solid fa-plus"></i> Add Article
+          </button>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="filters-bar" style="margin-bottom:0;">
+              <input type="search" id="kbSearchInput" class="form-control filter-search" placeholder="Search articles by title, description, or author..." />
+              <select id="kbCategoryFilter" class="form-select filter-select">
+                <option value="All">All Categories</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid-3" id="kbGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- View Article Details Modal -->
+  <div class="modal-backdrop" id="kbViewModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-purple" id="kbViewCategory">Category</span>
+          <div class="modal-title mt-1" id="kbViewTitle">Article Title</div>
+        </div>
+        <button type="button" class="modal-close" id="closeKbViewModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-sm text-muted mb-3" id="kbViewMeta">By Author • Date</div>
+        <p class="fw-bold mb-3" id="kbViewDesc" style="color:var(--text-primary);"></p>
+        <div id="kbViewContent" style="white-space:pre-line;padding:16px;border-radius:var(--radius-md);background:var(--bg-muted);border:1px solid var(--border-color);line-height:1.7;"></div>
+
+        <div class="flex-between mt-4" style="padding-top:16px;border-top:1px solid var(--border-color);flex-wrap:wrap;gap:12px;">
+          <span class="text-sm fw-bold">Was this article helpful?</span>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn-success btn-sm" id="kbHelpfulBtn">
+              <i class="fa-regular fa-thumbs-up"></i> Helpful (<span id="kbHelpfulCount">0</span>)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="kbNotHelpfulBtn">
+              <i class="fa-regular fa-thumbs-down"></i> Not Helpful (<span id="kbNotHelpfulCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Article Modal -->
+  <div class="modal-backdrop" id="kbEditModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="kbEditModalTitle">Add Knowledge Base Article</div>
+        <button type="button" class="modal-close" id="closeKbEditModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="kbEditForm">
+        <div class="modal-body">
+          <input type="hidden" id="kbArticleId" />
+          <div class="form-group">
+            <label class="form-label" for="kbTitleInput">Article Title <span class="req">*</span></label>
+            <input type="text" id="kbTitleInput" class="form-control" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="kbCategoryInput">Category <span class="req">*</span></label>
+              <select id="kbCategoryInput" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="kbAuthorInput">Author <span class="req">*</span></label>
+              <input type="text" id="kbAuthorInput" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="kbDescInput">Short Description <span class="req">*</span></label>
+            <input type="text" id="kbDescInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="kbContentInput">Full Article Content <span class="req">*</span></label>
+            <textarea id="kbContentInput" class="form-control" style="min-height:150px;" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelKbEditModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Article</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="../js/knowledge-base.js"></script>
+</body>
+</html>

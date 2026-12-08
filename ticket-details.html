@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Details | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Ticket Workspace...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="badge badge-purple" id="detailTicketIdBadge">TKT-0000</span>
+              <span id="detailPriorityBadge"></span>
+              <span id="detailStatusBadge"></span>
+              <span id="detailSlaBadge"></span>
+            </div>
+            <h2 id="detailSubject" style="margin-top:8px;">Loading Ticket...</h2>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;" id="quickActionButtons">
+            <a href="./tickets.html" class="btn btn-secondary">
+              <i class="fa-solid fa-arrow-left"></i> All Tickets
+            </a>
+            <button class="btn btn-success" id="quickResolveBtn">
+              <i class="fa-solid fa-circle-check"></i> Resolve Ticket
+            </button>
+            <button class="btn btn-outline" id="quickCloseBtn">
+              <i class="fa-solid fa-box-archive"></i> Close Ticket
+            </button>
+          </div>
+        </div>
+
+        <div class="ticket-detail-grid" id="ticketDetailContainer">
+          <!-- Left: Description, Conversation Thread & Reply Box -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <!-- Description Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Issue Description</div>
+                  <div class="card-subtitle" id="detailCustomerMeta">Submitted by Customer</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <p id="detailDescription" style="white-space:pre-line;color:var(--text-primary);"></p>
+                <div id="detailAttachments" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;"></div>
+              </div>
+            </div>
+
+            <!-- Conversation History -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Conversation History</div>
+                  <div class="card-subtitle">Customer messages, agent replies, and private internal notes</div>
+                </div>
+                <span class="badge badge-slate" id="conversationCountBadge">0 messages</span>
+              </div>
+              <div class="card-body">
+                <div class="conversation-list" id="conversationList"></div>
+
+                <!-- Add Reply / Internal Note Form -->
+                <form id="replyForm" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border-color);">
+                  <div class="flex-between mb-3" style="flex-wrap:wrap;gap:10px;">
+                    <div style="display:flex;gap:8px;" id="replyTypeToggle">
+                      <button type="button" class="btn btn-primary btn-sm" data-type="reply" id="modeReplyBtn">
+                        <i class="fa-solid fa-reply"></i> Public Reply
+                      </button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-type="note" id="modeNoteBtn">
+                        <i class="fa-solid fa-lock"></i> Internal Note
+                      </button>
+                    </div>
+                    <span class="text-sm text-muted" id="replyModeHint">Visible to customer via email &amp; portal</span>
+                  </div>
+
+                  <div class="form-group">
+                    <textarea id="replyMessageInput" class="form-control" placeholder="Write your reply to the customer..." required></textarea>
+                  </div>
+
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary" id="submitReplyBtn">
+                      <i class="fa-solid fa-paper-plane"></i> Send Reply
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- CSAT Survey Card (Shown when Resolved/Closed) -->
+            <div class="card" id="csatCard" style="display:none;">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Customer Satisfaction (CSAT) Survey</div>
+                  <div class="card-subtitle">Rate the support experience for this resolved ticket</div>
+                </div>
+              </div>
+              <div class="card-body" id="csatBody">
+                <div class="csat-stars-input" id="csatStars" style="margin-bottom:12px;">
+                  <button type="button" data-star="1" title="1 Star"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-star="2" title="2 Stars"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-star="3" title="3 Stars"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-star="4" title="4 Stars"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" data-star="5" title="5 Stars"><i class="fa-solid fa-star"></i></button>
+                </div>
+                <div id="csatStatusText" class="text-sm text-muted">Click a star to submit your satisfaction score.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Properties & Ticket Actions -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Ticket Properties &amp; Actions</div>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label" for="actionStatus">Status</label>
+                  <select id="actionStatus" class="form-select">
+                    <option value="New">New</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="On Hold">On Hold</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="actionPriority">Priority (SLA Target)</label>
+                  <select id="actionPriority" class="form-select">
+                    <option value="Critical">Critical (1h SLA)</option>
+                    <option value="High">High (4h SLA)</option>
+                    <option value="Medium">Medium (12h SLA)</option>
+                    <option value="Low">Low (24h SLA)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="actionAgent">Assigned Agent</label>
+                  <select id="actionAgent" class="form-select"></select>
+                </div>
+
+                <button type="button" class="btn btn-primary w-full" id="savePropertiesBtn">
+                  <i class="fa-solid fa-check"></i> Update Ticket Properties
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Customer &amp; Timeline Info</div>
+              </div>
+              <div class="card-body" style="display:grid;gap:12px;font-size:0.88rem;">
+                <div class="flex-between">
+                  <span class="text-muted">Customer</span>
+                  <strong id="infoCustomerName">-</strong>
+                </div>
+                <div class="flex-between">
+                  <span class="text-muted">Email</span>
+                  <strong id="infoCustomerEmail">-</strong>
+                </div>
+                <div class="flex-between">
+                  <span class="text-muted">Category</span>
+                  <strong id="infoCategory">-</strong>
+                </div>
+                <div class="flex-between">
+                  <span class="text-muted">Created</span>
+                  <strong id="infoCreated">-</strong>
+                </div>
+                <div class="flex-between">
+                  <span class="text-muted">Last Updated</span>
+                  <strong id="infoUpdated">-</strong>
+                </div>
+                <div class="flex-between">
+                  <span class="text-muted">SLA Due Date</span>
+                  <strong id="infoDueDate">-</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/ticket-details.js"></script>
+</body>
+</html>

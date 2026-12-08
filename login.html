@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-B-sYOfJ1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/app-D18JhhSy.js"></script>
+  <script type="module" crossorigin src="./assets/auth-B6ZxBR-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app-mMUpgQW5.css">
+  <link rel="stylesheet" crossorigin href="./assets/responsive-CCnH9vCA.css">
+</head>
+<body data-auth-page="login">
+  <div class="auth-wrapper">
+    <!-- Left Brand Hero -->
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20fill='none'%3e%3cdefs%3e%3clinearGradient%20id='hdpGrad'%20x1='0'%20y1='0'%20x2='64'%20y2='64'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0%25'%20stop-color='%237C3AED'/%3e%3cstop%20offset='100%25'%20stop-color='%235B21B6'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='64'%20height='64'%20rx='16'%20fill='url(%23hdpGrad)'/%3e%3cpath%20d='M18%2033C18%2024.7157%2024.7157%2018%2033%2018H31C39.2843%2018%2046%2024.7157%2046%2033V35C46%2038.3137%2043.3137%2041%2040%2041H38V31C38%2029.8954%2038.8954%2029%2040%2029H43.5C42.2%2024.4%2037.5%2021%2032%2021C26.5%2021%2021.8%2024.4%2020.5%2029H24C25.1046%2029%2026%2029.8954%2026%2031V41H24C20.6863%2041%2018%2038.3137%2018%2035V33Z'%20fill='%23FFFFFF'/%3e%3cpath%20d='M40%2041V43C40%2045.7614%2037.7614%2048%2035%2048H31'%20stroke='%23EDE9FE'%20stroke-width='3'%20stroke-linecap='round'/%3e%3ccircle%20cx='31'%20cy='48'%20r='2.5'%20fill='%23FFFFFF'/%3e%3c/svg%3e" alt="HelpDesk Pro Logo" />
+        <div class="auth-brand-text">
+          <h2>HelpDesk Pro</h2>
+          <span>Data Alcott Systems • WD-CRM-004</span>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <h1>Smart Customer Support &amp; Ticket Management</h1>
+        <p>
+          Streamline every customer conversation, automate SLA-driven ticket routing, and empower your support teams with real-time analytics.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-bolt"></i>
+            <div>
+              <strong>SLA Countdown &amp; Auto-Assignment</strong>
+              <div style="font-size:0.82rem;opacity:0.8;">Lowest-workload routing with 1h–24h priority SLA tracking</div>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-comments"></i>
+            <div>
+              <strong>Omnichannel Ticket Threads &amp; Internal Notes</strong>
+              <div style="font-size:0.82rem;opacity:0.8;">Collaborate privately with agents or reply directly to customers</div>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <div>
+              <strong>Live Analytics, CSAT &amp; CSV/PDF Exports</strong>
+              <div style="font-size:0.82rem;opacity:0.8;">Interactive Chart.js insights across tickets, agents, and SLAs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:2;font-size:0.8rem;color:#C4B5FD;">
+        &copy; 2026 Data Alcott Systems. All rights reserved.
+      </div>
+    </section>
+
+    <!-- Right Sign-In Form -->
+    <section class="auth-form-side">
+      <div class="auth-card fade-in">
+        <div class="flex-between mb-4">
+          <div>
+            <h2>Welcome back</h2>
+            <p class="subtitle">Sign in to your HelpDesk Pro workspace</p>
+          </div>
+          <button type="button" class="icon-btn" id="authThemeToggle" title="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Work Email <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-envelope left-icon"></i>
+              <input type="email" id="loginEmail" class="form-control has-left-icon" placeholder="you@dataalcott.com" required autocomplete="email" />
+            </div>
+            <div class="form-error" id="loginEmailError">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock left-icon"></i>
+              <input type="password" id="loginPassword" class="form-control has-left-icon has-right-icon" placeholder="Enter your password" required autocomplete="current-password" />
+              <button type="button" class="right-action" id="toggleLoginPassword" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-error" id="loginPasswordError">Password is required.</div>
+          </div>
+
+          <div class="flex-between mb-4" style="font-size:0.84rem;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-secondary);">
+              <input type="checkbox" id="rememberMe" checked style="accent-color:var(--primary);" />
+              Keep me signed in
+            </label>
+            <span class="text-muted">Demo workspace ready</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-full">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <!-- Demo Accounts -->
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border-color);">
+          <div class="text-sm fw-bold mb-2" style="color:var(--text-secondary);">
+            <i class="fa-solid fa-key" style="color:var(--primary);margin-right:6px;"></i>
+            Quick Demo Login (One-Click Fill)
+          </div>
+          <div style="display:grid;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm demo-fill-btn" data-email="admin@dataalcott.com" data-pass="Admin@123" style="justify-content:space-between;">
+              <span><i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i> Administrator (Vikram Adithya)</span>
+              <span class="badge badge-purple">Admin</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm demo-fill-btn" data-email="arjun@dataalcott.com" data-pass="Agent@123" style="justify-content:space-between;">
+              <span><i class="fa-solid fa-headset" style="color:var(--info);"></i> Support Agent (Arjun Kumar)</span>
+              <span class="badge badge-slate">Agent</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm demo-fill-btn" data-email="kavya@clientcorp.com" data-pass="Customer@123" style="justify-content:space-between;">
+              <span><i class="fa-regular fa-user" style="color:var(--success);"></i> Customer (Kavya Menon)</span>
+              <span class="badge badge-slate">Customer</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-center text-sm mt-4" style="color:var(--text-secondary);">
+          Don't have an account?
+          <a href="./register.html" class="fw-bold">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Generating Analytics Reports...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2>Reports &amp; Analytics</h2>
+            <p>Daily, weekly, and monthly support performance, SLA compliance, CSAT, and exportable reports.</p>
+          </div>
+          <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="exportCsvBtn">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+            <button class="btn btn-secondary" id="generatePdfBtn">
+              <i class="fa-solid fa-file-pdf"></i> Generate PDF
+            </button>
+            <button class="btn btn-primary" id="printReportBtn">
+              <i class="fa-solid fa-print"></i> Print Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Date Range & Period Filters -->
+        <div class="card mb-4 no-print">
+          <div class="card-body">
+            <div class="filters-bar" style="margin-bottom:0;">
+              <select id="reportPeriodSelect" class="form-select filter-select">
+                <option value="all">All Time</option>
+                <option value="daily">Daily (Today)</option>
+                <option value="weekly">Weekly (Last 7 Days)</option>
+                <option value="monthly" selected>Monthly (Last 30 Days)</option>
+              </select>
+
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label class="text-sm fw-bold text-muted" for="reportStartDate">From</label>
+                <input type="date" id="reportStartDate" class="form-control" style="width:auto;" />
+              </div>
+
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label class="text-sm fw-bold text-muted" for="reportEndDate">To</label>
+                <input type="date" id="reportEndDate" class="form-control" style="width:auto;" />
+              </div>
+
+              <button class="btn btn-primary btn-sm" id="applyDateRangeBtn">
+                <i class="fa-solid fa-filter"></i> Apply Range
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <section class="stats-grid stats-grid-4 mb-4">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Tickets in Range</span>
+              <div class="stat-icon purple"><i class="fa-solid fa-ticket"></i></div>
+            </div>
+            <div class="stat-value" id="repTotalTickets">0</div>
+            <div class="stat-meta" id="repPeriodLabel">Filtered period</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Resolution Rate</span>
+              <div class="stat-icon green"><i class="fa-solid fa-check-double"></i></div>
+            </div>
+            <div class="stat-value" id="repResolutionRate">0%</div>
+            <div class="stat-meta" id="repResolvedCount">0 resolved/closed</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Avg Resolution Time</span>
+              <div class="stat-icon blue"><i class="fa-regular fa-clock"></i></div>
+            </div>
+            <div class="stat-value" id="repAvgResolution">0h</div>
+            <div class="stat-meta">Mean time to resolve</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">CSAT Average</span>
+              <div class="stat-icon orange"><i class="fa-solid fa-star"></i></div>
+            </div>
+            <div class="stat-value" id="repCsatAvg">0.0 / 5</div>
+            <div class="stat-meta">Customer satisfaction</div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Status-Wise Report</div>
+                <div class="card-subtitle">Ticket distribution by current status</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box-sm"><canvas id="repStatusChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Priority-Wise Report</div>
+                <div class="card-subtitle">Ticket volume by SLA priority level</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box-sm"><canvas id="repPriorityChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="charts-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Category Breakdown</div>
+                <div class="card-subtitle">Support volume across product &amp; service areas</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box-sm"><canvas id="repCategoryChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">CSAT Distribution</div>
+                <div class="card-subtitle">Customer satisfaction star breakdown</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box-sm"><canvas id="repCsatChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Agent Performance Report Table -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Agent Performance Report</div>
+              <div class="card-subtitle">Detailed workload, resolution output, and ratings by specialist</div>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>Department</th>
+                    <th>Availability</th>
+                    <th>Assigned in Period</th>
+                    <th>Resolved Total</th>
+                    <th>Avg Resolution</th>
+                    <th>CSAT Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="repAgentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/reports.js"></script>
+</body>
+</html>

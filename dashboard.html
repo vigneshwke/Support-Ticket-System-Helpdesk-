@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Dashboard Analytics...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2 id="dashWelcomeTitle">Support Operations Dashboard</h2>
+            <p>Real-time ticket metrics, SLA health, agent throughput, and customer satisfaction.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="./tickets.html" class="btn btn-secondary">
+              <i class="fa-solid fa-list-check"></i> View All Tickets
+            </a>
+            <a href="./create-ticket.html" class="btn btn-primary">
+              <i class="fa-solid fa-plus"></i> Create Ticket
+            </a>
+          </div>
+        </div>
+
+        <!-- Primary 6 Ticket KPI Cards -->
+        <section class="stats-grid" id="primaryStatsGrid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Tickets</span>
+              <div class="stat-icon purple"><i class="fa-solid fa-ticket"></i></div>
+            </div>
+            <div class="stat-value" id="statTotalTickets">0</div>
+            <div class="stat-meta">All support requests</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">New Tickets</span>
+              <div class="stat-icon blue"><i class="fa-solid fa-inbox"></i></div>
+            </div>
+            <div class="stat-value" id="statNewTickets">0</div>
+            <div class="stat-meta">Awaiting triage</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">In Progress</span>
+              <div class="stat-icon orange"><i class="fa-solid fa-spinner"></i></div>
+            </div>
+            <div class="stat-value" id="statInProgressTickets">0</div>
+            <div class="stat-meta">Active investigations</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Resolved Tickets</span>
+              <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="stat-value" id="statResolvedTickets">0</div>
+            <div class="stat-meta">Solution delivered</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Closed Tickets</span>
+              <div class="stat-icon slate"><i class="fa-solid fa-box-archive"></i></div>
+            </div>
+            <div class="stat-value" id="statClosedTickets">0</div>
+            <div class="stat-meta">Archived &amp; verified</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Critical Priority</span>
+              <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            </div>
+            <div class="stat-value" id="statCriticalTickets">0</div>
+            <div class="stat-meta">1-hour SLA target</div>
+          </div>
+        </section>
+
+        <!-- Performance Metrics Row: Avg Resolution Time & CSAT Score -->
+        <section class="stats-grid stats-grid-4 mb-4">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Avg Resolution Time</span>
+              <div class="stat-icon purple"><i class="fa-regular fa-clock"></i></div>
+            </div>
+            <div class="stat-value" id="statAvgResolution">0h</div>
+            <div class="stat-meta">Across resolved &amp; closed tickets</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Customer Satisfaction</span>
+              <div class="stat-icon green"><i class="fa-solid fa-star"></i></div>
+            </div>
+            <div class="stat-value" id="statCsatScore">0.0 / 5</div>
+            <div class="stat-meta" id="statCsatCount">Based on 0 ratings</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">SLA Compliance</span>
+              <div class="stat-icon blue"><i class="fa-solid fa-shield-check"></i></div>
+            </div>
+            <div class="stat-value" id="statSlaRate">100%</div>
+            <div class="stat-meta" id="statOverdueCount">0 overdue tickets</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Active Agents</span>
+              <div class="stat-icon orange"><i class="fa-solid fa-headset"></i></div>
+            </div>
+            <div class="stat-value" id="statActiveAgents">0</div>
+            <div class="stat-meta">Available for assignment</div>
+          </div>
+        </section>
+
+        <!-- Charts Row 1: Volume & Status -->
+        <section class="charts-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Ticket Volume Trend</div>
+                <div class="card-subtitle">Incoming vs. resolved tickets over the last 7 days</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box">
+                <canvas id="ticketVolumeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Status Distribution</div>
+                <div class="card-subtitle">Current breakdown across workflow stages</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box">
+                <canvas id="statusDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row 2: Priority & Agent Performance -->
+        <section class="charts-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Priority Distribution</div>
+                <div class="card-subtitle">Tickets grouped by SLA urgency level</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box-sm">
+                <canvas id="priorityDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Agent Performance</div>
+                <div class="card-subtitle">Resolved vs. active workload per support specialist</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box-sm">
+                <canvas id="agentPerformanceChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Recent Tickets & Activity Timeline -->
+        <section class="charts-grid-2" style="margin-bottom:0;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Tickets</div>
+                <div class="card-subtitle">Latest support requests &amp; SLA status</div>
+              </div>
+              <a href="./tickets.html" class="btn btn-ghost btn-sm">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Ticket</th>
+                      <th>Customer</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>SLA</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTicketsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Activity Timeline</div>
+                <div class="card-subtitle">Live audit trail of workspace actions</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="timeline" id="activityTimeline"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

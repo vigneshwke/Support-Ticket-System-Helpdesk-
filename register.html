@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-B-sYOfJ1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/app-D18JhhSy.js"></script>
+  <script type="module" crossorigin src="./assets/auth-B6ZxBR-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app-mMUpgQW5.css">
+  <link rel="stylesheet" crossorigin href="./assets/responsive-CCnH9vCA.css">
+</head>
+<body data-auth-page="register">
+  <div class="auth-wrapper">
+    <!-- Left Brand Hero -->
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20fill='none'%3e%3cdefs%3e%3clinearGradient%20id='hdpGrad'%20x1='0'%20y1='0'%20x2='64'%20y2='64'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20offset='0%25'%20stop-color='%237C3AED'/%3e%3cstop%20offset='100%25'%20stop-color='%235B21B6'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='64'%20height='64'%20rx='16'%20fill='url(%23hdpGrad)'/%3e%3cpath%20d='M18%2033C18%2024.7157%2024.7157%2018%2033%2018H31C39.2843%2018%2046%2024.7157%2046%2033V35C46%2038.3137%2043.3137%2041%2040%2041H38V31C38%2029.8954%2038.8954%2029%2040%2029H43.5C42.2%2024.4%2037.5%2021%2032%2021C26.5%2021%2021.8%2024.4%2020.5%2029H24C25.1046%2029%2026%2029.8954%2026%2031V41H24C20.6863%2041%2018%2038.3137%2018%2035V33Z'%20fill='%23FFFFFF'/%3e%3cpath%20d='M40%2041V43C40%2045.7614%2037.7614%2048%2035%2048H31'%20stroke='%23EDE9FE'%20stroke-width='3'%20stroke-linecap='round'/%3e%3ccircle%20cx='31'%20cy='48'%20r='2.5'%20fill='%23FFFFFF'/%3e%3c/svg%3e" alt="HelpDesk Pro Logo" />
+        <div class="auth-brand-text">
+          <h2>HelpDesk Pro</h2>
+          <span>Data Alcott Systems • WD-CRM-004</span>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <h1>Join Data Alcott's Support Platform</h1>
+        <p>
+          Create your account as a Customer, Support Agent, or Administrator to submit tickets, collaborate on resolutions, and track SLAs.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-ticket"></i>
+            <div>
+              <strong>Instant Ticket Tracking</strong>
+              <div style="font-size:0.82rem;opacity:0.8;">Create, monitor, and rate support resolutions in real time</div>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-book-open"></i>
+            <div>
+              <strong>Self-Service Knowledge Base</strong>
+              <div style="font-size:0.82rem;opacity:0.8;">Search curated troubleshooting guides and FAQs anytime</div>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <div>
+              <strong>Role-Based Navigation</strong>
+              <div style="font-size:0.82rem;opacity:0.8;">Tailored workspaces for Admins, Support Agents, and Customers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:2;font-size:0.8rem;color:#C4B5FD;">
+        &copy; 2026 Data Alcott Systems. All rights reserved.
+      </div>
+    </section>
+
+    <!-- Right Registration Form -->
+    <section class="auth-form-side">
+      <div class="auth-card fade-in">
+        <div class="flex-between mb-4">
+          <div>
+            <h2>Create your account</h2>
+            <p class="subtitle">Get started with HelpDesk Pro in seconds</p>
+          </div>
+          <button type="button" class="icon-btn" id="authThemeToggle" title="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-user left-icon"></i>
+              <input type="text" id="regName" class="form-control has-left-icon" placeholder="e.g.,Karthik Raj" required />
+            </div>
+            <div class="form-error" id="regNameError">Please enter your full name (at least 2 characters).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-envelope left-icon"></i>
+              <input type="email" id="regEmail" class="form-control has-left-icon" placeholder="name@company.com" required />
+            </div>
+            <div class="form-error" id="regEmailError">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="regRole">Role <span class="req">*</span></label>
+              <select id="regRole" class="form-select" required>
+                <option value="Customer">Customer</option>
+                <option value="Support Agent">Support Agent</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regDepartment">Department / Org</label>
+              <input type="text" id="regDepartment" class="form-control" placeholder="e.g., Technical Support" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock left-icon"></i>
+              <input type="password" id="regPassword" class="form-control has-left-icon has-right-icon" placeholder="Minimum 6 characters" required />
+              <button type="button" class="right-action" id="toggleRegPassword" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-error" id="regPasswordError">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">Confirm Password <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-shield-halved left-icon"></i>
+              <input type="password" id="regConfirmPassword" class="form-control has-left-icon has-right-icon" placeholder="Re-enter password" required />
+              <button type="button" class="right-action" id="toggleRegConfirmPassword" aria-label="Toggle confirm password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-error" id="regConfirmPasswordError">Passwords do not match.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-full">
+            <i class="fa-solid fa-user-plus"></i>
+            Create Account
+          </button>
+        </form>
+
+        <p class="text-center text-sm mt-4" style="color:var(--text-secondary);">
+          Already have an account?
+          <a href="./login.html" class="fw-bold">Sign in here</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

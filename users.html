@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users & Profile Settings | HelpDesk Pro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-auth-page="users">
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Profile &amp; Users...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2>Profile &amp; User Management</h2>
+            <p>Manage your personal preferences, security credentials, and workspace accounts.</p>
+          </div>
+        </div>
+
+        <div class="charts-grid-equal">
+          <!-- Profile Settings Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">My Profile Settings</div>
+                <div class="card-subtitle">Update your contact details and password</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border-color);">
+                <div class="avatar avatar-xl" id="profileAvatar">VA</div>
+                <div>
+                  <h3 id="profileHeading" style="font-size:1.15rem;font-weight:800;">User Name</h3>
+                  <div id="profileSubheading" class="text-sm text-muted">Role • Department</div>
+                </div>
+              </div>
+
+              <form id="profileForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="profName" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profEmail">Email Address</label>
+                    <input type="email" id="profEmail" class="form-control" disabled />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profRole">Assigned Role</label>
+                    <input type="text" id="profRole" class="form-control" disabled />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profDept">Department / Organization</label>
+                    <input type="text" id="profDept" class="form-control" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profPhone">Phone Number</label>
+                    <input type="text" id="profPhone" class="form-control" placeholder="+91 98400 00000" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profNewPassword">New Password (Optional)</label>
+                    <div class="input-icon-wrap">
+                      <input type="password" id="profNewPassword" class="form-control has-right-icon" placeholder="Min 6 characters" />
+                      <button type="button" class="right-action" id="toggleProfPass" aria-label="Toggle password">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  Save Profile Changes
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Role Permissions Overview Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Role-Based Access Overview</div>
+                <div class="card-subtitle">Active permissions across HelpDesk Pro modules</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;gap:14px;">
+                <div style="padding:14px;border-radius:var(--radius-md);background:var(--bg-muted);border:1px solid var(--border-color);">
+                  <div class="flex-between mb-1">
+                    <strong><i class="fa-solid fa-shield-halved" style="color:var(--primary);margin-right:6px;"></i> Administrator</strong>
+                    <span class="badge badge-purple">Full Access</span>
+                  </div>
+                  <p class="text-sm text-muted">Full control over tickets, agent management, auto-assignment, knowledge base CRUD, reports, and user accounts.</p>
+                </div>
+                <div style="padding:14px;border-radius:var(--radius-md);background:var(--bg-muted);border:1px solid var(--border-color);">
+                  <div class="flex-between mb-1">
+                    <strong><i class="fa-solid fa-headset" style="color:var(--info);margin-right:6px;"></i> Support Agent</strong>
+                    <span class="badge badge-slate">Operations</span>
+                  </div>
+                  <p class="text-sm text-muted">Manage tickets, internal notes, SLA tracking, ticket assignment, knowledge base articles, and analytics reports.</p>
+                </div>
+                <div style="padding:14px;border-radius:var(--radius-md);background:var(--bg-muted);border:1px solid var(--border-color);">
+                  <div class="flex-between mb-1">
+                    <strong><i class="fa-regular fa-user" style="color:var(--success);margin-right:6px;"></i> Customer</strong>
+                    <span class="badge badge-slate">Self-Service</span>
+                  </div>
+                  <p class="text-sm text-muted">Submit new support tickets, track personal ticket status, reply to agents, submit CSAT ratings, and browse the Knowledge Base.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin-Only User Directory -->
+        <div class="card mt-4" id="adminUsersCard" style="display:none;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Workspace User Accounts</div>
+              <div class="card-subtitle">Manage registered Administrators, Support Agents, and Customers</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="addUserBtn">
+              <i class="fa-solid fa-user-plus"></i> Add User
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="filters-bar">
+              <input type="search" id="userSearchInput" class="form-control filter-search" placeholder="Search users by name, email, department..." />
+              <select id="userRoleFilter" class="form-select filter-select">
+                <option value="All">All Roles</option>
+                <option value="Administrator">Administrator</option>
+                <option value="Support Agent">Support Agent</option>
+                <option value="Customer">Customer</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit User Modal -->
+  <div class="modal-backdrop" id="userModalBackdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title" id="userModalTitle">Add New User</div>
+        <button type="button" class="modal-close" id="closeUserModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="userModalForm">
+        <div class="modal-body">
+          <input type="hidden" id="modalUserId" />
+          <div class="form-group">
+            <label class="form-label" for="modalUserName">Full Name <span class="req">*</span></label>
+            <input type="text" id="modalUserName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modalUserEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="modalUserEmail" class="form-control" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="modalUserRole">Role</label>
+              <select id="modalUserRole" class="form-select">
+                <option value="Customer">Customer</option>
+                <option value="Support Agent">Support Agent</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalUserStatus">Status</label>
+              <select id="modalUserStatus" class="form-select">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modalUserDept">Department</label>
+            <input type="text" id="modalUserDept" class="form-control" placeholder="e.g., Technical Support" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modalUserPassword">Password (leave blank to keep existing)</label>
+            <input type="password" id="modalUserPassword" class="form-control" placeholder="Default: Welcome@123" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelUserModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="../js/auth.js"></script>
+</body>
+</html>

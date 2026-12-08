@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Ticket | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-ticket-page="create">
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Preparing Ticket Form...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2>Create New Support Ticket</h2>
+            <p>Submit a customer issue with SLA priority, optional template, and smart agent routing.</p>
+          </div>
+          <a href="./tickets.html" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i> Back to Tickets
+          </a>
+        </div>
+
+        <div class="ticket-detail-grid">
+          <!-- Main Creation Form -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Ticket Details</div>
+                <div class="card-subtitle">All fields marked with * are required</div>
+              </div>
+              <div style="min-width:220px;">
+                <select id="ticketTemplateSelect" class="form-select">
+                  <option value="">-- Apply Ticket Template --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <form id="createTicketForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="custName">Customer Name <span class="req">*</span></label>
+                    <input type="text" id="custName" class="form-control" placeholder="e.g., Kavya Menon" required />
+                    <div class="form-error" id="custNameError">Please enter the customer's full name.</div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="custEmail">Email Address <span class="req">*</span></label>
+                    <input type="email" id="custEmail" class="form-control" placeholder="customer@company.com" required />
+                    <div class="form-error" id="custEmailError">Please enter a valid email address.</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ticketSubject">Subject <span class="req">*</span></label>
+                  <input type="text" id="ticketSubject" class="form-control" placeholder="Brief summary of the issue" required />
+                  <div class="form-error" id="ticketSubjectError">Subject must be at least 5 characters.</div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="ticketCategory">Category <span class="req">*</span></label>
+                    <select id="ticketCategory" class="form-select" required></select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="ticketPriority">Priority &amp; SLA <span class="req">*</span></label>
+                    <select id="ticketPriority" class="form-select" required>
+                      <option value="Critical">Critical (1-Hour SLA)</option>
+                      <option value="High">High (4-Hour SLA)</option>
+                      <option value="Medium" selected>Medium (12-Hour SLA)</option>
+                      <option value="Low">Low (24-Hour SLA)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ticketAgent">Assign Agent</label>
+                  <select id="ticketAgent" class="form-select">
+                    <option value="AUTO">Auto-Assign (Lowest Workload Agent)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ticketDescription">Description <span class="req">*</span></label>
+                  <textarea id="ticketDescription" class="form-control" placeholder="Describe the issue, steps to reproduce, and expected behavior..." required></textarea>
+                  <div class="form-error" id="ticketDescriptionError">Description must be at least 12 characters.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Attachments (Optional)</label>
+                  <div class="upload-dropzone" id="attachmentDropzone">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.75rem;color:var(--primary);margin-bottom:8px;"></i>
+                    <div class="fw-bold">Click to browse or drag &amp; drop files here</div>
+                    <div class="text-sm text-muted">PNG, JPG, PDF, LOG, or TXT up to 10MB</div>
+                    <input type="file" id="attachmentInput" multiple style="display:none;" />
+                  </div>
+                  <div id="attachmentChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
+                </div>
+
+                <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+                  <a href="./tickets.html" class="btn btn-secondary">Cancel</a>
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Ticket
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: SLA Guide & Auto-Routing Info -->
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">SLA Response Targets</div>
+              </div>
+              <div class="card-body" style="display:grid;gap:12px;">
+                <div class="flex-between">
+                  <span class="badge priority-critical"><span class="badge-dot"></span> Critical</span>
+                  <span class="fw-bold text-sm">1 Hour Target</span>
+                </div>
+                <div class="flex-between">
+                  <span class="badge priority-high"><span class="badge-dot"></span> High</span>
+                  <span class="fw-bold text-sm">4 Hours Target</span>
+                </div>
+                <div class="flex-between">
+                  <span class="badge priority-medium"><span class="badge-dot"></span> Medium</span>
+                  <span class="fw-bold text-sm">12 Hours Target</span>
+                </div>
+                <div class="flex-between">
+                  <span class="badge priority-low"><span class="badge-dot"></span> Low</span>
+                  <span class="fw-bold text-sm">24 Hours Target</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Smart Auto-Assignment</div>
+              </div>
+              <div class="card-body">
+                <p class="text-sm text-muted">
+                  When <strong>Auto-Assign</strong> is selected, HelpDesk Pro evaluates all <em>Available</em> support specialists and routes the ticket to the agent with the lowest active ticket workload.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/tickets.js"></script>
+</body>
+</html>

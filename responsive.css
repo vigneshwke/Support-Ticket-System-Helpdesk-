@@ -1,0 +1,101 @@
+/* =========================================================
+   HelpDesk Pro - Responsive Breakpoints
+   ========================================================= */
+
+@media (max-width: 1360px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1120px) {
+  .charts-grid-2,
+  .charts-grid-equal,
+  .charts-grid-3,
+  .ticket-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .auth-hero {
+    display: none;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+  }
+
+  .main-wrapper,
+  .sidebar.collapsed ~ .main-wrapper {
+    margin-left: 0;
+  }
+
+  .global-search {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-content {
+    padding: 16px;
+  }
+
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .global-search {
+    display: none;
+  }
+
+  .stats-grid,
+  .stats-grid-4,
+  .cards-grid-3,
+  .cards-grid-2,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-pills {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-breadcrumb {
+    display: none;
+  }
+
+  .topbar-actions .btn span.btn-label-hide {
+    display: none;
+  }
+}

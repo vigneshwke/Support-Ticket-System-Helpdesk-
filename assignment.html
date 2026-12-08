@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Assignment | HelpDesk Pro – Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Assignment Center...</div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content fade-in">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h2>Ticket Assignment &amp; Workload Balancing</h2>
+            <p>Assign or reassign tickets, monitor active agent capacity, and run lowest-workload auto-routing.</p>
+          </div>
+          <button class="btn btn-primary" id="autoAssignAllBtn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Assign Unassigned Tickets
+          </button>
+        </div>
+
+        <!-- Agent Workload Overview -->
+        <div class="card mb-4">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Agent Workload &amp; Availability</div>
+              <div class="card-subtitle">Active (non-resolved) tickets assigned per specialist</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="cards-grid-3" id="workloadGrid"></div>
+          </div>
+        </div>
+
+        <!-- Ticket Assignment Table -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Assign &amp; Reassign Tickets</div>
+              <div class="card-subtitle">Filter by agent or queue status and update ownership immediately</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="filters-bar">
+              <input type="search" id="assignSearchInput" class="form-control filter-search" placeholder="Search ticket ID or subject..." />
+              <select id="assignAgentFilter" class="form-select filter-select">
+                <option value="All">All Agents</option>
+                <option value="UNASSIGNED">Unassigned Only</option>
+              </select>
+              <select id="assignStatusFilter" class="form-select filter-select">
+                <option value="ACTIVE">Active Queue (Open)</option>
+                <option value="All">All Statuses</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Current Agent</th>
+                    <th>Assign / Reassign To</th>
+                    <th>Quick Action</th>
+                  </tr>
+                </thead>
+                <tbody id="assignmentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/assignment.js"></script>
+</body>
+</html>
